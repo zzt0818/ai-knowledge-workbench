@@ -55,7 +55,9 @@
     ['2026.09', 'GPT-6 Astra', '换架构，一百零五万 token 上下文，分批放量'],
     ['2026.09', 'GPT-6 Sol · Luna · 6.1 Sol', '同一代往下切出便宜档，Luna 压到每百万输入一毛钱'],
     ['2026.10', 'GPT-6.1 Sol 全量 · GPT-5.5 退役', '便宜档接管主入口，上一代同月从产品里下线'],
-    ['2026.11', 'GPT-6 Cyber · Images 2.6', '安全专版只卖给审核方，生图接口直接出矢量 SVG']
+    ['2026.11', 'GPT-6 Cyber · Images 2.6', '安全专版只卖给审核方，生图接口直接出矢量 SVG'],
+    ['2026.11', 'Businesses in ChatGPT · dots 多机',
+     '企业可认领店面并挂 Business Agent；桌面代理能连多台电脑按任务挑机器']
   ]);
 
   V('google', 'Google DeepMind', 'GOOGLE DEEPMIND', 'w', '论文、模型、芯片三条腿一起走', [
@@ -86,7 +88,9 @@
     ['2026.10', 'Gemini 4 Argon', '先发给防御方，百万输出上限，按竞品五分之一报价'],
     ['2026.10', 'Nano Banana 2.1 · Argon for Robotics', '画图与具身同月各升一版，机器人操作进了第一梯队'],
     ['2026.10', 'Gemini 4 Carbon', '综合智能指数登顶 59 分，主打网络安全与长程任务'],
-    ['2026.11', 'Gemini Omni 1.2 Flash', '视频统一进接口，3 到 15 秒可调，720p 每秒降三成']
+    ['2026.11', 'Gemini Omni 1.2 Flash', '视频统一进接口，3 到 15 秒可调，720p 每秒降三成'],
+    ['2026.11', 'Gemini 4 Carbon 付费 · Hydrogen · Decision 1',
+     '长程任务与安全方向进付费 API，补一档低价多模态与结构化决策']
   ]);
 
   V('anthropic', 'Anthropic', 'ANTHROPIC', 'w', '安全起家，把「怎么接工具」写成了标准', [
@@ -114,7 +118,9 @@
     ['2026.09', 'Claude Fable 5.1 · Mythos 5.1', '两条支线同步小步更新'],
     ['2026.09', 'Claude Opus 5.5 · Sonnet 5.5', '百万 token 上下文下放，旗舰与中档同月更新'],
     ['2026.10', 'Claude Haiku 5.5', '小模型操作电脑从一成五跳到七成二，价格再降七成五'],
-    ['2026.11', 'Claude Personal Finance · FlashProve', '连上银行账户读流水，同时给出可验证来源的证明方案']
+    ['2026.11', 'Claude Personal Finance · FlashProve', '连上银行账户读流水，同时给出可验证来源的证明方案'],
+    ['2026.11', 'Claude Fable 5.2 · Mythos 5.2',
+     '同一底座两扇门：通用与过审分开发，价格首次下调']
   ]);
 
   V('meta', 'Meta', 'META', 'w', '把权重放出来，撑起了整个开源生态', [
@@ -133,7 +139,9 @@
     ['2026.04', 'Muse Spark', '新的前沿模型改成闭源，开源不再是默认'],
     ['2026.08', 'Muse Glimmer', '30B 端侧开源模型，开源线留在小尺寸上'],
     ['2026.10', 'Muse Wonder · Wonder Full', '把主动记忆做成产品能力，走付费分档而不是开源'],
-    ['2026.10', 'Muse Spark 开源 · 816B', '旗舰闭源、次代开源，两台 Mac Studio 就能本地跑']
+    ['2026.10', 'Muse Spark 开源 · 816B', '旗舰闭源、次代开源，两台 Mac Studio 就能本地跑'],
+    ['2026.11', 'Muse Ember',
+     '最小的 Muse：百万上下文、百万 token 一毛钱，专打重复工具调用']
   ]);
 
   V('mistral', 'Mistral AI', 'MISTRAL AI', 'w', '用更小的模型证明数据质量比规模重要', [

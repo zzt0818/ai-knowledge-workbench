@@ -7,7 +7,7 @@
    三个入口，同一批知识：
      分层 —— 每个主题一条带，由上往下排，跨层的线就是「递进」
      网络 —— 把所有关联摊成一张网，看谁跟谁挨着
-     主线 —— 四条走得通的路线，按顺序点亮
+     主线 —— 若干条走得通的路线，按顺序点亮
 
    关系数据（EDGES / ROUTES）是手写的，不是从正文里抽出来的。
    增删知识点时必须回来核对 —— 自检的 atlas_audit() 会盯着
@@ -48,6 +48,7 @@ window.ATLAS = (function () {
 
     'transformer': '注意力',
     'pretrain-ft': '预训练',
+    'post-training': '后训练',
     'llm-core': '核心概念',
     'multimodal': '多模态',
     'reasoning': '推理',
@@ -64,6 +65,7 @@ window.ATLAS = (function () {
     'query-optimize': '改写',
     'advanced-index': '索引',
     'self-correct-rag': '自纠错',
+    'llm-wiki': 'Wiki 编译',
 
     'agent-loop': '循环',
     'tool-calling': '工具调用',
@@ -72,6 +74,8 @@ window.ATLAS = (function () {
     'task-planning': '规划',
     'multi-agent': '多智能体',
     'context-management': '长会话',
+    'code-agent': 'Code Agent',
+    'personal-agent': '个人代理',
 
     'frameworks': '框架',
     'mcp': 'MCP',
@@ -79,6 +83,8 @@ window.ATLAS = (function () {
     'local-llm': '本地模型',
     'graph-orchestration': '图编排',
     'ai-coding-workflow': 'AI 编码',
+    'cli-agent': 'CLI 代理',
+    'code-mode': 'Code Mode',
 
     'python-eng': 'Python',
     'async-io': '异步',
@@ -87,6 +93,7 @@ window.ATLAS = (function () {
     'serving': '并发',
     'observability': '可观测',
     'agent-harness': '底座',
+    'harness-eng': 'Harness 工程',
 
     'evaluation': '评估',
     'eval-method': '评判方法',
@@ -242,7 +249,37 @@ window.ATLAS = (function () {
     ['eval-method', 'self-correct-rag', 'link', '自纠错的门控阈值，取的正是评估指标'],
     ['injection', 'agent-guardrail', 'need', '按现有架构没有银弹，只能靠护栏兜住'],
     ['injection', 'mcp', 'peer', '工具接得越广，能被塞进来的入口就越多'],
-    ['agent-guardrail', 'agent-harness', 'link', '权限清单、接管点，都长在底座上']
+    ['agent-guardrail', 'agent-harness', 'link', '权限清单、接管点，都长在底座上'],
+
+    /* ---- 2026.11 补进来的七条：后训练、LLM Wiki、Code Agent、
+       CLI 代理、Code Mode、个人代理、Harness 工程 ----
+       这几条的关键是「别和已有条目重复」：每条只连到它真正接得住的地方。 */
+    ['pretrain-ft', 'post-training', 'link', '总览之后往里看一层：后训练那一段到底在改什么'],
+    ['post-training', 'reasoning', 'link', '「先想再答」这种能力，就是后训练里被奖励出来的行为'],
+    ['post-training', 'hallucination', 'peer', '后训练能让它更守规矩，但压不住幻觉——两件事要分清'],
+    ['post-training', 'evaluation', 'link', '后训练每一段都要靠评测判断是真变好还是过拟合'],
+    ['rag-overview', 'llm-wiki', 'peer', '两条让模型知道更多的路：每次现查，还是编译成页面'],
+    ['llm-wiki', 'retrieval', 'need', '先懂检索在解决什么，才看得清 wiki 把哪一步固化下来了'],
+    ['llm-wiki', 'agent-memory', 'peer', '都是「把知识留下来」：一个留结论，一个留上下文'],
+    ['llm-wiki', 'context-eng', 'link', '页面写得再全，也要决定这一次放哪几页进去'],
+    ['code-agent', 'ai-coding-workflow', 'need', '先有一份可执行工单的流程，才谈得上让它自驱跑完'],
+    ['code-agent', 'cli-agent', 'peer', '同一件事的两面：一个是能力与回路，一个是形态与选型'],
+    ['code-agent', 'code-mode', 'link', '工具多到上下文装不下时，工具调用就该换成写代码'],
+    ['code-agent', 'agent-harness', 'need', '没有可执行的完成标准，它只能「看起来干完了」'],
+    ['code-mode', 'tool-calling', 'need', '先搞懂一次工具调用的往返，才知道换成代码省掉了什么'],
+    ['code-mode', 'mcp', 'link', 'MCP 让它够得着外部系统，Code Mode 决定这些工具怎么被调用'],
+    ['code-mode', 'injection', 'link', '模型写的代码能跑，沙箱就必须假设这段代码可能是恶意的'],
+    ['cli-agent', 'ai-coding-workflow', 'link', '形态选对了还得按工单推进，不然只是改得更快'],
+    ['cli-agent', 'agent-harness', 'link', 'AGENTS.md 这类记忆文件，就是底座里静态的那一层'],
+    ['personal-agent', 'agent-memory', 'need', '常驻的前提是记得住，否则每次都要重新交代一遍'],
+    ['personal-agent', 'agent-guardrail', 'need', '权限、沙箱、接管点——边界得在它跑起来之前立好'],
+    ['personal-agent', 'injection', 'link', '它能读你的邮件和网页，注入就从「说错话」变成「动错手」'],
+    ['personal-agent', 'ai-radar', 'peer', '「现在有哪些能用」和「常驻在家里的那个」，是同一张地图的两端'],
+    ['harness-eng', 'agent-harness', 'link', '工位怎么搭是配置；这套工位怎么迭代、怎么回归，是工程'],
+    ['harness-eng', 'evaluation', 'need', '没有评测集，harness 改好改坏你判断不了'],
+    ['harness-eng', 'code-agent', 'link', '代码代理是最典型的 harness 场景：干净环境、可执行验收、越权检查'],
+    ['harness-eng', 'observability', 'peer', '一个看线上跑得怎么样，一个看受控环境里做得对不对'],
+    ['harness-eng', 'deployment', 'link', '环境要能一键重建，才有资格谈可复位与可回归']
   ];
 
   /* ============================================================
@@ -284,7 +321,8 @@ window.ATLAS = (function () {
         { id: 'query-optimize', why: '召不回来时，先动问题，别急着换模型' },
         { id: 'advanced-index', why: '切片补不上的缺口，用多表示与摘要树补' },
         { id: 'answer-gen', why: '强制引用、编号可核、低分拒答' },
-        { id: 'self-correct-rag', why: '答完回查一遍，把错答挡在出门之前' }
+        { id: 'self-correct-rag', why: '答完回查一遍，把错答挡在出门之前' },
+        { id: 'llm-wiki', why: '再往后一步：把答对的那次结论编译成页面，下次不必从原文重算' }
       ]
     },
     {
@@ -300,7 +338,8 @@ window.ATLAS = (function () {
         { id: 'graph-orchestration', why: '分支与重试多起来，链式写法就撑不住了' },
         { id: 'agent-memory', why: '跨轮次要记得住，退出时写、进入时读' },
         { id: 'multi-agent', why: '确认一个循环真不够用了，再拆成多个' },
-        { id: 'agent-guardrail', why: '权限、沙箱、接管点，围栏得在它跑之前就立好' }
+        { id: 'agent-guardrail', why: '权限、沙箱、接管点，围栏得在它跑之前就立好' },
+        { id: 'personal-agent', why: '最后才是让它常驻在你机器上——边界画对了，才敢 24 小时开着' }
       ]
     },
     {
@@ -333,11 +372,12 @@ window.ATLAS = (function () {
       id: 'mech', name: '机制一条链', en: 'HOW IT WORKS',
       note: '这条线不解决任何具体问题，只回答"它为什么会这样"。这一层看完，' +
             '前面那些工程做法会从"规矩"变成"有原因的选择" —— 为什么必须切分、' +
-            '为什么要管上下文、为什么它算数不稳，答案都在这五步里。',
+            '为什么要管上下文、为什么它算数不稳，答案都在这六步里。',
       steps: [
         { id: 'pretrain-ft', why: '先看它是怎么被造出来的：读海量文本、学"下一个词"，能力从这一步长出来' },
         { id: 'transformer', why: '再看这一步是怎么做到的 —— 注意力让它同时看整句，而不是一个词一个词往下读' },
         { id: 'reasoning', why: '然后看"想一步再说"是怎么被训出来的，以及它为什么只在落点明确的题上管用' },
+        { id: 'post-training', why: '再往里一层：这些行为不是天生的，是 SFT、偏好优化与可验证奖励一段段奖励出来的' },
         { id: 'multimodal', why: '同一套机制也吃得下图像与音频 —— 理解这一点，才知道"给它看图"为什么可行' },
         { id: 'context-management', why: '最后回到最贵的那份资源：上下文窗口。机制决定了它必须被治理' }
       ]
@@ -366,6 +406,20 @@ window.ATLAS = (function () {
         { id: 'graph-orchestration', why: '分支与重试多起来，链式写法撑不住，就该换成图编排' },
         { id: 'local-llm', why: '数据不许出内网时，本地部署与量化是唯一的退路' },
         { id: 'ai-coding-workflow', why: '最后把写代码本身也换掉：怎么和它分工、怎么验收它写的代码' }
+      ]
+    },
+    {
+      id: 'code', name: 'AI 写代码一条链', en: 'CODING AGENT',
+      note: '从「怎么和它分工」走到「怎么把它的环境当工程管」。这一条链上每一环都在回答同一个问题：' +
+            '你怎么知道它真的做完了——工单定义完成、回路由它自检、形态决定视野、' +
+            '代码执行决定工具怎么调、harness 决定这件事可不可复现，最后才是围栏。',
+      steps: [
+        { id: 'ai-coding-workflow', why: '先立规矩：任务写成工单，范围与验收都要能勾选' },
+        { id: 'code-agent', why: '再看它凭什么能自己跑完——上下文、编辑、验证、权限四个部件' },
+        { id: 'cli-agent', why: '然后选形态：跨文件长任务进终端，单文件小改留在编辑器里' },
+        { id: 'code-mode', why: '工具多到装不下时，把「逐个调用」换成「写一段代码」' },
+        { id: 'harness-eng', why: '再把环境当代码管：可复位、有回归集、同时盯越权次数' },
+        { id: 'agent-guardrail', why: '最后立围栏：权限清单、沙箱、人工接管点，跑之前就定好' }
       ]
     }
   ];
@@ -924,7 +978,9 @@ window.ATLAS = (function () {
              '同一条带里从左到右是浅到深；带与带之间的线，就是「这一层踩在上一层哪儿」。' +
              '方块右下角的小数字是它属于第几档。点任意一个方块，看它跟谁有关系。',
       net: '挑一个知识点当中心：左边是要先弄懂的，右边是从它延伸出去的，下面是可以放在一起看的。点任何一个方块就换成以它为中心。',
-      route: '四条走得通的路。每一步都写了「走到这儿该拿到什么」，点开就是那条知识点的全部内容。'
+      /* 条数现算：加一条主线不用回来改这句话（曾经写死「四条」） */
+      route: ROUTES.length + ' 条走得通的路。每一步都写了「走到这儿该拿到什么」，' +
+             '点开就是那条知识点的全部内容。'
     };
 
     function draw() {
