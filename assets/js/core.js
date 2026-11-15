@@ -1255,7 +1255,8 @@
     { k: 'cases',     t: '案例', type: 'cases' },
     { k: 'practice',  t: '实操', type: 'practice' },
     { k: 'interview', t: '问答', type: 'qa', n: 'Q' },
-    { k: 'quiz',      t: '自测', type: 'qa', n: 'Q' }
+    { k: 'quiz',      t: '自测', type: 'qa', n: 'Q' },
+    { k: 'rel',       t: '相关', type: 'rel' }
   ];
 
   const Drawer = {
@@ -1347,6 +1348,8 @@
           if (x.k === 'anim') return !!(W.ANIM && W.ANIM.has(id));
           /* 「落到你这行」只有选了行业才出现 —— 没选的人不该看到一个空页签 */
           if (x.k === 'ind') return !!Ind.group();
+          /* 「相关」只认图谱里真有的邻接边，孤点是 0 就不出现 */
+          if (x.k === 'rel') return relCount(id) > 0;
           return c[x.k] && (Array.isArray(c[x.k]) ? c[x.k].length : true);
         });
         seg.innerHTML = avail.map((x, i) =>
@@ -1354,8 +1357,8 @@
         ).join('');
         body.innerHTML = avail.map((x, i) =>
           '<div class="pane' + (i === 0 ? ' on' : '') + '" data-pane="' + x.k + '">' +
-            ((x.k === 'notes' || x.k === 'ind') ? '' : '<h4>' + x.t + '</h4>') +
-            (x.k === 'ind' ? Ind.pane(p) : renderPane(x, c[x.k])) +
+            ((x.k === 'notes' || x.k === 'ind' || x.k === 'rel') ? '' : '<h4>' + x.t + '</h4>') +
+            (x.k === 'ind' ? Ind.pane(p) : (x.k === 'rel' ? relPane(p) : renderPane(x, c[x.k]))) +
           '</div>'
         ).join('');
         paintCode(body);
@@ -1367,6 +1370,9 @@
       }
 
       this.el.classList.add('open');
+      /* 换条之后从顶部开始读：从「相关」里点一条换过去时，
+         抽屉还停在上一半的滚动位置会让人以为没反应 */
+      body.scrollTop = 0;
       const sc = $('.scrim'); if (sc) sc.classList.add('on');
       body.scrollTop = 0;
       if (pane) this.tab(pane);
@@ -1466,6 +1472,57 @@
       ).join('') + '<p class="hint">点击题目展开参考答案</p>';
     }
     return '';
+  }
+
+  /* ---------- 「相关」页签：图谱的邻接关系直接搬进抽屉 ----------
+     为什么要有：知识库是「一条一条查」，图谱是「看它们怎么连」。人在抽屉里
+     读完一条，最想问的下一句是「那接下来看哪条」——以前只能自己记住 id 再
+     去图谱里找。这里把 EDGES 按关系类型分三组摊开，点一行就换一条。
+
+     分组口径与 atlas 视图同源，别另造词：
+       need —— 边指向的在前，所以「对方是当前的前置」＝先弄懂
+       link —— 顺链的下一步＝接着看
+       peer —— 双向对照＝放一起看 */
+  function relCount(id) {
+    const A = W.ATLAS;
+    if (!A || !A.EDGES) return 0;
+    return A.EDGES.filter((e) => e[0] === id || e[1] === id).length;
+  }
+
+  function relPane(p) {
+    const A = W.ATLAS;
+    if (!A || !A.EDGES) return '<p class="hint">这条还没有登记关联。</p>';
+    const pre = [];
+    const post = [];
+    const peer = [];
+    A.EDGES.forEach((e) => {
+      const a = e[0];
+      const b = e[1];
+      const k = e[2];
+      if (a !== p.id && b !== p.id) return;
+      const row = { id: a === p.id ? b : a, why: e[3] };
+      if (k === 'peer') peer.push(row);
+      else if (b === p.id) pre.push(row);
+      else post.push(row);
+    });
+
+    const grp = (t, sub, list) => {
+      if (!list.length) return '';
+      return '<h4 class="rel-h">' + t + '<em>' + sub + '</em></h4>' +
+        '<div class="rel-list">' + list.map((r) => {
+          const q = W.DATA.get(r.id);
+          if (!q) return '';
+          return '<button class="rel-row" type="button" data-open="' + r.id + '">' +
+            '<b>' + esc(q.title) + '</b>' +
+            '<i>' + esc(W.DATA.stageName(q.stage)) + '</i>' +
+            '<span>' + md(r.why) + '</span></button>';
+        }).join('') + '</div>';
+    };
+
+    return grp('先弄懂这些', '不先看，这条里的机制会看不透', pre) +
+           grp('接着看', '顺这条链往下走', post) +
+           grp('放一起看', '一体两面，容易混', peer) ||
+           '<p class="hint">这条还没有登记关联。</p>';
   }
 
   /* ================= 代码复制 ================= */

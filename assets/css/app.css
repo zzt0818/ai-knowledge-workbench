@@ -580,6 +580,24 @@ code { font-family: var(--font-mono); font-size: .92em; }
 .cx-row-deep p { padding: 10px 14px; background: var(--bg-2); border-radius: var(--r-sm); }
 .cx-flat { font-size: var(--fs-md); line-height: 1.82; color: var(--ink-2); }
 
+/* 抽屉「相关」页签：把图谱里的邻接关系搬进来，点一行就换一条。
+   分组口径与 atlas 视图一致（先弄懂 / 接着看 / 放一起看），不另造词。 */
+.rel-h { display: flex; align-items: baseline; gap: 8px; }
+.rel-h em { font-style: normal; font-weight: 400; font-size: var(--fs-xs); color: var(--ink-3); }
+.rel-list { display: flex; flex-direction: column; gap: 8px; margin: 0 0 20px; }
+.rel-row {
+  display: grid; grid-template-columns: 1fr auto; gap: 3px 10px;
+  width: 100%; text-align: left; padding: 10px 13px;
+  font: inherit; color: inherit; cursor: pointer;
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r);
+  transition: border-color .15s, background .15s;
+}
+.rel-row:hover { border-color: var(--brand); background: #fff; }
+.rel-row:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.rel-row b { font-size: var(--fs-md); font-weight: 600; }
+.rel-row i { font-style: normal; font-size: var(--fs-xs); color: var(--ink-3); padding-top: 2px; }
+.rel-row span { grid-column: 1 / -1; font-size: var(--fs-sm); line-height: 1.7; color: var(--ink-2); }
+
 .facts { display: flex; flex-direction: column; gap: 3px; }
 .fact { padding: 14px 0; border-bottom: 1px solid var(--line); }
 .fact:last-child { border-bottom: 0; }
