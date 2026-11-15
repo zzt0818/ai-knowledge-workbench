@@ -99,4 +99,67 @@
     window.ADV_STAT = stat;
     window.ADV_IDS = stat.ids;
   };
+
+  /* ============================================================
+     内容自愈：HTML 被缓存成旧版时，自己把缺的脚本补上
+     ------------------------------------------------------------
+     现象（2026-11-15 阿泰在手机上撞到）：新条目的标题和简介都在，
+     点开只有「这条的内容正在整理中」。原因是 data.js 已经是新版、
+     正文却在 adv-*.js 里，而旧 index.html 的 script 清单里没有这几个
+     文件 —— 于是数据有、正文永远加载不到。托管端只给 Last-Modified，
+     HTML 本身会被启发式缓存，改资源版本串救不到它。
+
+     办法：探测正文是否真的注册进来了，缺哪个补哪个，补完重绘。
+     正常情况（HTML 与脚本同版）一次探测就退出，不发任何请求。
+     ============================================================ */
+  var LAZY = [
+    ['adv-modes.js', ['code-agent', 'cli-agent', 'code-mode']],
+    ['adv-personal.js', ['personal-agent', 'llm-wiki']],
+    ['adv-train.js', ['post-training']],
+    ['adv-harness.js', ['harness-eng']]
+  ];
+
+  function lazyBoot() {
+    var C = window.DATA && window.DATA.content;
+    if (!C) return;
+    var need = [];
+    LAZY.forEach(function (row) {
+      var miss = row[1].some(function (id) { return !C[id]; });
+      if (miss) need.push(row[0]);
+    });
+    if (!need.length) return;
+
+    var ver = window.__ASSET_VER || String(Date.now());
+    var i = 0;
+    (function next() {
+      if (i >= need.length) return lazyRepaint();
+      var s = document.createElement('script');
+      s.src = 'assets/js/' + need[i++] + '?v=' + ver;
+      s.onload = next;
+      s.onerror = next;   /* 一条失败不阻塞其余，最坏也只是那条继续空着 */
+      document.head.appendChild(s);
+    })();
+  }
+
+  function lazyRepaint() {
+    var A = window.AIWB;
+    if (!A || !A.Router) return;
+    var R = A.Router;
+    var key = R.cur;
+    var y = window.pageYOffset || 0;
+    if (key) {
+      var mount = document.getElementById('views-mount');
+      var sec = mount && mount.querySelector('[data-sec="' + key + '"]');
+      if (sec && sec.parentNode) sec.parentNode.removeChild(sec);
+      R.cur = null;          /* 让他按「第一次进入」重新建一遍 DOM */
+      R.show(key);
+      window.scrollTo(0, y); /* show 内部会回到顶部，这里还原，别把人弹走 */
+    }
+    /* 抽屉可能正停在一条空内容上 —— 用户就是点开才发现空的 */
+    if (A.Drawer && A.Drawer.cur && A.Drawer.open) A.Drawer.open(A.Drawer.cur);
+  }
+
+  if (window.addEventListener) {
+    window.addEventListener('load', function () { window.setTimeout(lazyBoot, 0); });
+  }
 })();
