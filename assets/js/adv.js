@@ -117,7 +117,8 @@
     ['adv-personal.js', ['personal-agent', 'llm-wiki']],
     ['adv-train.js', ['post-training']],
     ['adv-harness.js', ['harness-eng']],
-    ['adv-frontier.js', ['linear-attention', 'diffusion-lm', 'model-routing']]
+    ['adv-frontier.js', ['linear-attention', 'diffusion-lm', 'model-routing']],
+    ['adv-agentwave.js', ['agent-ide', 'always-on-agent', 'office-agent']]
   ];
 
   function lazyBoot() {

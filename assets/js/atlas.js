@@ -78,6 +78,8 @@ window.ATLAS = (function () {
     'context-management': '长会话',
     'code-agent': 'Code Agent',
     'personal-agent': '个人代理',
+    'always-on-agent': '常驻代理',
+    'office-agent': '办公 Agent',
 
     'frameworks': '框架',
     'mcp': 'MCP',
@@ -86,6 +88,7 @@ window.ATLAS = (function () {
     'graph-orchestration': '图编排',
     'ai-coding-workflow': 'AI 编码',
     'cli-agent': 'CLI 代理',
+    'agent-ide': '工作台',
     'code-mode': 'Code Mode',
 
     'python-eng': 'Python',
@@ -294,7 +297,28 @@ window.ATLAS = (function () {
     ['model-routing', 'evaluation', 'need', '每一档都要在你自己那批样本上测过，否则降级就是赌'],
     ['model-routing', 'serving', 'link', '路由落到线上就是分级、限流与降级路径'],
     ['model-routing', 'multi-agent', 'peer', '多个模型分工与多个智能体分工，是同一件事的两层'],
-    ['model-routing', 'personal-agent', 'link', '常驻代理背后往往不止一个模型：日常闲聊与重活各走各的档']
+    ['model-routing', 'personal-agent', 'link', '常驻代理背后往往不止一个模型：日常闲聊与重活各走各的档'],
+
+    /* —— 2026 这一波：工作台 / 常驻代理 / 办公 Agent —— */
+    ['agent-ide', 'code-agent', 'peer', '同一个能力两种形态：一个讲它怎么改仓库，一个讲你在哪里调度它'],
+    ['agent-ide', 'cli-agent', 'link', '终端只是工作台的一个入口，规则文件与权限档得跟着一起搬'],
+    ['agent-ide', 'agent-harness', 'need', '工作台给的是跑道与看台，完成标准仍要由底座定'],
+    ['agent-ide', 'evaluation', 'link', '交付物再漂亮也要用同一套任务集回归，否则换档就是赌'],
+    ['agent-ide', 'injection', 'link', '它读网页、读仓库、读 issue —— 每个入口都是注入面'],
+
+    ['always-on-agent', 'personal-agent', 'peer', '同一条线的两端：算力在你盘上是个人代理，在厂商云上是常驻代理'],
+    ['always-on-agent', 'agent-memory', 'need', '它替你盯事的前提是记得住，记忆一烂就变成稳定的噪音源'],
+    ['always-on-agent', 'agent-guardrail', 'need', '对外发送、动钱、删东西，这三类永远逐次确认'],
+    ['always-on-agent', 'multi-agent', 'link', '多个 Bot 分工很方便，但同一台云电脑上它们并不隔离'],
+    ['always-on-agent', 'observability', 'need', '它在后台花的钱与调的动作，不记日志等于没发生'],
+    ['always-on-agent', 'model-routing', 'link', '日常巡检走便宜档、难的活走强档，常驻代理的账才算得平'],
+
+    ['office-agent', 'agent-loop', 'need', '先想清是固定流程还是自主循环，办公场景多数该先做工作流'],
+    ['office-agent', 'mcp', 'need', '跨软件靠的就是接口与连接器，接不上的系统它只能绕过去'],
+    ['office-agent', 'agent-guardrail', 'need', '数字员工要有独立身份与必确认清单，否则责任追不到人'],
+    ['office-agent', 'evaluation', 'link', '按任务验收不按功能验收：指标要能算出每单省多少'],
+    ['office-agent', 'context-management', 'need', '组织上下文（群、文档、权限）才是它的原料，先治理再上线'],
+    ['office-agent', 'observability', 'link', '按部门与场景归因 token，才说得清一个 Agent 贵在哪']
   ];
 
   /* ============================================================
@@ -429,12 +453,13 @@ window.ATLAS = (function () {
     {
       id: 'code', name: 'AI 写代码一条链', en: 'CODING AGENT',
       note: '从「怎么和它分工」走到「怎么把它的环境当工程管」。这一条链上每一环都在回答同一个问题：' +
-            '你怎么知道它真的做完了——工单定义完成、回路由它自检、形态决定视野、' +
-            '代码执行决定工具怎么调、harness 决定这件事可不可复现，最后才是围栏。',
+            '你怎么知道它真的做完了——工单定义完成、回路由它自检、工作台决定你怎么审它、' +
+            '形态决定视野、代码执行决定工具怎么调、harness 决定这件事可不可复现，最后才是围栏。',
       steps: [
         { id: 'ai-coding-workflow', why: '先立规矩：任务写成工单，范围与验收都要能勾选' },
         { id: 'code-agent', why: '再看它凭什么能自己跑完——上下文、编辑、验证、权限四个部件' },
-        { id: 'cli-agent', why: '然后选形态：跨文件长任务进终端，单文件小改留在编辑器里' },
+        { id: 'agent-ide', why: '然后决定你在哪儿审它：侧边栏改一行，还是调度台上派活、看交付物' },
+        { id: 'cli-agent', why: '再选形态：跨文件长任务进终端，单文件小改留在编辑器里' },
         { id: 'code-mode', why: '工具多到装不下时，把「逐个调用」换成「写一段代码」' },
         { id: 'harness-eng', why: '再把环境当代码管：可复位、有回归集、同时盯越权次数' },
         { id: 'agent-guardrail', why: '最后立围栏：权限清单、沙箱、人工接管点，跑之前就定好' }
