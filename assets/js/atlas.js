@@ -47,6 +47,8 @@ window.ATLAS = (function () {
     'ai-review-output': '怎么验收',
 
     'transformer': '注意力',
+    'linear-attention': '混合注意力',
+    'diffusion-lm': '扩散生成',
     'pretrain-ft': '预训练',
     'post-training': '后训练',
     'llm-core': '核心概念',
@@ -92,6 +94,7 @@ window.ATLAS = (function () {
     'deployment': '部署',
     'serving': '并发',
     'observability': '可观测',
+    'model-routing': '多模型路由',
     'agent-harness': '底座',
     'harness-eng': 'Harness 工程',
 
@@ -279,7 +282,19 @@ window.ATLAS = (function () {
     ['harness-eng', 'evaluation', 'need', '没有评测集，harness 改好改坏你判断不了'],
     ['harness-eng', 'code-agent', 'link', '代码代理是最典型的 harness 场景：干净环境、可执行验收、越权检查'],
     ['harness-eng', 'observability', 'peer', '一个看线上跑得怎么样，一个看受控环境里做得对不对'],
-    ['harness-eng', 'deployment', 'link', '环境要能一键重建，才有资格谈可复位与可回归']
+    ['harness-eng', 'deployment', 'link', '环境要能一键重建，才有资格谈可复位与可回归'],
+    ['transformer', 'linear-attention', 'link', '同一个注意力，换一种记法把 KV 从每 token 八十 KB 压到二十 KB'],
+    ['linear-attention', 'context-management', 'link', '上下文能开多长，先看 KV 存不存得下、中段还记不记得住'],
+    ['linear-attention', 'serving', 'link', '长请求的并发数由 KV 决定，混合注意力就是冲着并发去的'],
+    ['pretrain-ft', 'diffusion-lm', 'link', '扩散现在多拿自回归权重起步，四分之一数据量就能超过从零训练'],
+    ['diffusion-lm', 'multimodal', 'peer', '扩散在图像上早是主流，在语言上才刚能打——同一套思路两个战场'],
+    ['diffusion-lm', 'code-agent', 'link', '代码中间插一段、局部改写，正是扩散天生擅长的活'],
+    ['diffusion-lm', 'reasoning', 'peer', '一个靠并行改稿，一个靠往下推——长链推理目前还是后者的地盘'],
+    ['observability', 'model-routing', 'need', '先看得见每一档花了多少，才谈得上该不该换便宜档'],
+    ['model-routing', 'evaluation', 'need', '每一档都要在你自己那批样本上测过，否则降级就是赌'],
+    ['model-routing', 'serving', 'link', '路由落到线上就是分级、限流与降级路径'],
+    ['model-routing', 'multi-agent', 'peer', '多个模型分工与多个智能体分工，是同一件事的两层'],
+    ['model-routing', 'personal-agent', 'link', '常驻代理背后往往不止一个模型：日常闲聊与重活各走各的档']
   ];
 
   /* ============================================================
@@ -352,6 +367,7 @@ window.ATLAS = (function () {
         { id: 'deployment', why: '密钥、配置、启动顺序、模型不可用时的降级' },
         { id: 'serving', why: '流式、心跳、限流、连接池，压出 QPS 与 P99' },
         { id: 'observability', why: '每轮记模型版本、token、各步耗时，成本按维度拆' },
+        { id: 'model-routing', why: '看清成本之后才谈得上分流：哪类活该给便宜档，降级用什么判据' },
         { id: 'evaluation', why: '把评测写成阈值进 CI，指标掉线自动拦' }
       ]
     },
@@ -372,13 +388,15 @@ window.ATLAS = (function () {
       id: 'mech', name: '机制一条链', en: 'HOW IT WORKS',
       note: '这条线不解决任何具体问题，只回答"它为什么会这样"。这一层看完，' +
             '前面那些工程做法会从"规矩"变成"有原因的选择" —— 为什么必须切分、' +
-            '为什么要管上下文、为什么它算数不稳，答案都在这六步里。',
+            '为什么要管上下文、为什么它算数不稳，答案都在这八步里。',
       steps: [
         { id: 'pretrain-ft', why: '先看它是怎么被造出来的：读海量文本、学"下一个词"，能力从这一步长出来' },
         { id: 'transformer', why: '再看这一步是怎么做到的 —— 注意力让它同时看整句，而不是一个词一个词往下读' },
+        { id: 'linear-attention', why: '同一个注意力还能换记法：线性 + 稀疏混排，把 KV 压下来，代价是记不住细节' },
         { id: 'reasoning', why: '然后看"想一步再说"是怎么被训出来的，以及它为什么只在落点明确的题上管用' },
         { id: 'post-training', why: '再往里一层：这些行为不是天生的，是 SFT、偏好优化与可验证奖励一段段奖励出来的' },
         { id: 'multimodal', why: '同一套机制也吃得下图像与音频 —— 理解这一点，才知道"给它看图"为什么可行' },
+        { id: 'diffusion-lm', why: '还有另一条生成路线：不是往下写，而是整段并行去噪改稿，填空与编辑归它' },
         { id: 'context-management', why: '最后回到最贵的那份资源：上下文窗口。机制决定了它必须被治理' }
       ]
     },

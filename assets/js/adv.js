@@ -116,7 +116,8 @@
     ['adv-modes.js', ['code-agent', 'cli-agent', 'code-mode']],
     ['adv-personal.js', ['personal-agent', 'llm-wiki']],
     ['adv-train.js', ['post-training']],
-    ['adv-harness.js', ['harness-eng']]
+    ['adv-harness.js', ['harness-eng']],
+    ['adv-frontier.js', ['linear-attention', 'diffusion-lm', 'model-routing']]
   ];
 
   function lazyBoot() {
